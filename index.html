@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&amp;family=Noticia+Text:ital,wght@0,400;0,700;1,400&amp;display=swap">
 <style>
 /* Magazine layout: serif masthead, sans headlines, ruled sections. */
-:root{color-scheme:light;--ink:#1f2124;--mute:#5a5f66;--line:#1f2124;--hair:#d5d8db;--blue:#1b6fae;--navy:#07182f;
+:root{color-scheme:light;--ink:#1f2124;--mute:#5a5f66;--line:#1f2124;--hair:#d5d8db;--blue:#1f7ab0;--navy:#07182f;
 --head:"Kanit","Trebuchet MS",system-ui,sans-serif;--text:"Noticia Text",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
@@ -151,8 +151,8 @@ dialog button{flex:none;min-height:44px;padding:0 16px;font:500 16px var(--head)
 .mast{padding-top:10px;text-align:left}.mast .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .links{order:4;width:100%;justify-content:flex-start}.links a:first-child{margin:0}.name{font-size:28px}.mast small{order:3;width:100%;margin:4px 0 10px;font-size:12.5px;line-height:1.5;letter-spacing:.05em}
 .js .burger{display:block;width:46px;height:46px;padding:9px;border:0;background:none;color:inherit;cursor:pointer}
-.mast nav{order:3;width:100%;justify-content:flex-start;margin:0;gap:0 22px}.js .mast nav,.js .links{display:none}
-.js .open nav{display:grid;border-top:1px solid var(--hair)}.js .open .links{display:flex}.js .open nav a{border-bottom:1px solid var(--hair)}.js .open nav a[aria-current]{color:var(--blue)}
+.mast nav{order:3;width:100%;justify-content:flex-start;margin:0;gap:0 22px}.js .mast nav,.js .mast .links{display:none}
+.js .mast.open nav{display:grid;border-top:1px solid var(--hair)}.js .mast.open .links{display:flex}.js .open nav a{border-bottom:1px solid var(--hair)}.js .open nav a[aria-current]{color:var(--blue)}
 .two,.themes,.theme,.year,.rows>li,.post,.wide .folk,.folk,.gallery{grid-template-columns:minmax(0,1fr)}
 .theme .pic{order:0}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.about dl{grid-template-columns:minmax(0,1fr)}
 .banner>div{grid-template-columns:minmax(0,1fr)}.banner img{width:92px;order:-1}.top{text-align:left}.top p{margin-left:0;font-size:18px}.faces{max-width:320px}}
@@ -173,6 +173,45 @@ dialog button{flex:none;min-height:44px;padding:0 16px;font:500 16px var(--head)
 .state{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}.state img{display:block;width:100%;height:auto}
 .theme:first-of-type{border-top:0;padding-top:0}
 @media(max-width:700px){.state{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- closer to the reference: icons, drop-down menu, news front page, dark footer ---- */
+.links svg{width:22px;height:22px;flex:none}.links{gap:0 10px}.links a{min-width:44px;min-height:44px;justify-content:center}.links a:hover{color:var(--blue);text-decoration:none}
+.mast nav{position:relative;z-index:5}.mi{position:relative}.mi i{display:inline-block;margin-left:7px;border:5px solid transparent;border-top:6px solid;border-bottom:0}
+.mast nav a.on{border-color:transparent}.mast nav a[aria-current]{border-color:var(--blue)}
+.sub a{text-transform:none;letter-spacing:.01em}
+@media(min-width:701px){.sub{position:absolute;left:-18px;top:100%;min-width:230px;padding:8px 0;background:#fff;border:1px solid var(--hair);border-top:3px solid var(--ink);text-align:left;visibility:hidden;opacity:0;transition:opacity .15s}
+.mi:hover .sub,.mi:focus-within .sub{visibility:visible;opacity:1}.sub a{display:flex!important;padding:0 18px;min-height:42px!important;border:0!important;font-weight:400}.sub a:hover{background:#eef4f8;color:var(--blue)}}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#eef2f5}.shot img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;transition:transform .4s}a:hover>.shot img,.shot:hover img{transform:scale(1.03)}
+.leadpic{display:grid;place-items:center;padding:56px 20px 26px;background:#fff;border-bottom:0;text-decoration:none}.leadpic .trio img{mix-blend-mode:normal}.lead .leadpic{min-height:380px}
+.lead h1 a,.banner h2 a{color:inherit;text-decoration:none}.lead h1 a:hover,.banner h2 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.lead h1{margin-top:8px}.lead>.cat{font-size:13px;margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:100%}.trio span{position:relative;display:block;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.trio img{display:block;width:100%;height:100%!important;object-fit:cover}.trio span::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,rgb(6 18 34/.82))}
+.trio b{position:absolute;z-index:1;left:0;right:0;bottom:17%;text-align:center;color:#fff;font:700 clamp(12px,1.7vw,21px)/1.1 var(--text)}
+.side .cat{display:block;margin:10px 0 3px;font-size:12px}.side h3{margin:0;font-size:16.5px}.side li:first-child{border-top:0;padding-top:0}
+.post{padding:18px 0 32px}.post .go{white-space:nowrap}.banner{margin:14px 0 40px}.banner .cat{color:#fff;margin:0}.banner>div{grid-template-columns:minmax(0,1fr)}.banner+.post{border-top:1px solid var(--line)}
+.older{display:grid;place-items:center;min-height:58px;margin-top:26px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font:600 15px var(--head);text-transform:uppercase;letter-spacing:.14em}.older:hover{background:var(--ink);color:#fff}
+.aboutrow{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:26px}.me{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px}.me img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%}.me p{font-size:clamp(19px,2.3vw,26px);line-height:1.5}
+.links.list{display:block;font-size:14px}.links.list a{display:flex;justify-content:flex-start;gap:12px;margin:0;min-height:50px;border-bottom:1px solid var(--line);font-family:var(--head);font-weight:500}.aboutrow .links.list{margin-top:-22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}.cards li{border-top:1px solid var(--line);padding-top:16px}.cards a{color:inherit;text-decoration:none;display:block}.cards .cat{display:block;margin:10px 0 3px;font-size:12px}.cards h3{font-size:18px}.cards p{margin:6px 0 0;font-size:15.5px;line-height:1.5}
+.shot img[src*="themes-nano"],.shot img[src*="themes-droplets"],.shot img[src*="themes-ek"],.shot img[src*="themes-materials"],.shot img[src*="themes-ml"]{object-fit:contain;background:#fff}
+.top{text-align:left;padding-top:clamp(36px,5vw,60px)}.top h1{border-top:4px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 18px;font-size:clamp(34px,4.4vw,50px)}.top p{margin:18px 0 0;font-size:19px}
+.top+.band{padding-top:26px}.band h2,.bar h2{font-size:clamp(25px,2.8vw,33px)}
+.pubs a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;font-weight:400;font-family:var(--text);font-size:18px}.pubs li>b{font:400 18px/1.45 var(--text)}.pubs li{border:0;padding:9px 0}
+.cv{width:100%;border-collapse:collapse;font:400 16px/1.5 var(--head)}.cv b{font-weight:600}.cv td{padding:10px 16px}.cv td:first-child{width:170px;white-space:nowrap}.cv tr:nth-child(odd){background:#ececec}
+.contact{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;font-size:19px}
+.hero{position:relative;background:#101418;color:#fff;min-height:460px;display:flex;align-items:flex-end;overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero>div{position:relative;width:100%;padding:130px max(5vw,20px) 34px;background:linear-gradient(transparent,rgb(0 0 0/.82) 70%)}.hero h1{font-size:clamp(30px,4.6vw,52px);margin:12px 0 10px;max-width:20em}.hero p{font-size:clamp(18px,2vw,23px);margin:0}
+.byline{display:flex;gap:14px;align-items:center;border-top:4px solid var(--line);padding-top:16px;margin-bottom:26px}.byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 10%}.byline p{margin:0}
+.prose{max-width:760px;margin:auto;font-size:18.5px}.band .prose h2{border:0;padding:0;margin:34px 0 8px;font-size:25px;font-weight:500}.prose figure{margin:26px 0}.prose figure img{display:block;width:100%;height:auto}.prose .gallery{margin:28px 0}.prose .gallery h3{font-size:16px}
+footer{margin:40px 0 0;padding:44px max(5vw,20px);background:#1a1a1a;border:0;color:#c9ccd0}footer .in{align-items:center;gap:20px 34px}footer p{flex:1 1 280px;font:400 14.5px/1.7 var(--head)}footer .links a,footer a{color:#e8eaec}footer .links a:hover{color:#8fcbf0}footer .links a:first-child{margin:0}
+.logos img{width:64px;height:64px;padding:5px;background:#fff;border-radius:50%}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.aboutrow{grid-template-columns:minmax(0,1fr)}.lead .leadpic{min-height:0}.side li:first-child{border-top:1px solid var(--line);padding-top:16px}}
+@media(max-width:700px){.leadpic{padding:52px 0 10px}.leadpic .tag{left:0}.me{grid-template-columns:minmax(0,1fr)}.me img{max-width:240px}.contact{grid-template-columns:minmax(0,1fr)}.mast .links,.js .open .links{justify-content:flex-start}
+.js .open nav .mi>a{font-weight:600}.sub{padding-left:16px}.sub a{display:flex!important;font-weight:400}.sub a:last-child{margin-bottom:6px}.js .open nav{gap:0}.js .open nav .mi>a{display:flex;justify-content:space-between}
+.post{padding-bottom:26px}.banner{min-height:340px}.banner .back{order:0}.cv td:first-child{width:auto}.cv td{padding:9px 10px;vertical-align:top}.hero{min-height:380px}}
+@media(max-width:420px){.cards{gap:26px 16px}.cards h3{font-size:16.5px}}
+@media(max-width:700px){footer .links{width:auto;order:0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Chirodeep Bakli", "jobTitle": "Associate Professor and Chairperson", "worksFor": {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Kharagpur"}, "sameAs": ["https://orcid.org/0000-0002-5882-143X", "https://scholar.google.com/citations?user=cBwTBoQAAAAJ", "https://www.iitkgp.ac.in/department/ES/faculty/es-chirodeep"], "knowsAbout": ["Nanofluidics", "Microfluidics", "Wetting", "Molecular dynamics", "Solar energy", "Building energy"]}</script>
 </head>
@@ -180,106 +219,45 @@ dialog button{flex:none;min-height:44px;padding:0 16px;font:500 16px var(--head)
 <a class="skip" href="#main">Skip to content</a>
 <script>document.documentElement.className = "js"</script>
 <header class="mast"><div class="in">
-<div class="links"><a href="publications.html#search">Search papers</a><a href="https://scholar.google.com/citations?user=cBwTBoQAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0002-5882-143X">ORCID</a><a href="https://www.linkedin.com/company/tensore-lab-iit-kgp/">LinkedIn</a></div>
+<div class="links"><a href="publications.html#search" aria-label="Search papers"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M10 3.500a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15 15l6 6"/></svg></a><a href="https://scholar.google.com/citations?user=cBwTBoQAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9.500l11 6.500 9-5.300V17h2V9.500zM5 14.200V18c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.800l-7 4.100z"/></svg></a><a href="https://orcid.org/0000-0002-5882-143X" aria-label="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM7 9h1.700v8H7zm.85-3.200a1.050 1.050 0 1 1 0 2.100 1.050 1.050 0 0 1 0-2.100zM10.600 9h3.200c2.700 0 4.200 1.800 4.200 4s-1.600 4-4.200 4h-3.200zm1.700 1.500v5h1.400c1.700 0 2.600-1 2.600-2.500s-.9-2.500-2.600-2.500z"/></svg></a><a href="https://www.linkedin.com/company/tensore-lab-iit-kgp/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.500 7.500V19h3V9.500zM7 5a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 7 5zm3.500 4.500V19h3v-5c0-1.400.6-2.200 1.700-2.200s1.500.8 1.500 2.200v5h3v-5.600c0-2.700-1.400-4.100-3.500-4.100-1.300 0-2.200.6-2.700 1.500V9.500z"/></svg></a><a href="mailto:chirodeep@iitkgp.ac.in" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h20v1.600l-10 6.200L2 6.600zm0 4 10 6.200L22 9v10H2z"/></svg></a></div>
 <div class="name"><a href="index.html">Chirodeep Bakli</a></div>
 <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6H26M2 14H26M2 22H26" stroke="currentColor" stroke-width="3.5"/></svg></button>
-<small>Associate Professor and Chairperson, Energy Science and Engineering, IIT Kharagpur</small>
-<nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="research.html">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="talks.html">Talks and service</a><a href="news.html">News</a><a href="join.html">Join us</a></nav></div></header>
+<small>Associate Professor in Energy Science and Engineering, IIT Kharagpur</small>
+<nav aria-label="Main"><div class="mi"><a href="index.html" class=on aria-current=page>Home</a></div><div class="mi"><a href="research.html">Research<i></i></a><div class="sub"><a href="research.html#themes">Research themes</a><a href="people.html">People</a><a href="talks.html">Presentations</a><a href="publications.html">Publications</a><a href="research.html#highlights">Research highlights</a></div></div><div class="mi"><a href="join.html">Opportunities<i></i></a><div class="sub"><a href="join.html#phd">PhD</a><a href="join.html#positions">Project positions</a><a href="join.html#internships">Internships</a><a href="join.html#collaborations">Collaborations</a></div></div><div class="mi"><a href="cv.html">Info<i></i></a><div class="sub"><a href="cv.html">Short CV</a><a href="research.html#projects">Funded projects</a><a href="talks.html#service">Professional service</a><a href="research.html#facilities">Facilities</a><a href="news.html">News</a><a href="news.html#photos">Photos</a></div></div><div class="mi"><a href="contact.html">Contact</a></div></nav></div></header>
 <main id="main">
 <section class="band"><div class="in">
-<div class="bar"><h2>Research</h2><a class="more" href="research.html">See all research →</a></div>
-<div class="front"><article class="lead">
-<figure class="leadpic"><span class="tag">Molecular simulation</span><img src="photos-water-channel.jpg" width="1400" height="853" alt="Molecular model of water filling a channel a few nanometres wide" loading="lazy"></figure>
-<h1>How fluids behave at surfaces and in very small spaces</h1>
+<div class="bar"><h2>News</h2><a class="more" href="news.html">See all posts →</a></div>
+<div class="front"><article class="lead"><a class="leadpic" href="tour.html"><span class="tag">Research</span><div class="trio"><span><img src="photos-graphene-water.jpg" width="510" height="340" alt="Water molecules between graphene walls"><b>molecules</b></span><span><img src="themes-thermal.webp" width="468" height="312" alt="Microchannel heat sink"><b>devices</b></span><span><img src="lab-rooftop-pv.webp" width="1000" height="750" alt="Solar panels on the laboratory roof"><b>systems</b></span></div></a>
+<h1><a href="tour.html">From Molecules to Solar Rooftops: A Short Tour of Our Research</a></h1>
 <p>My group studies water, ions and droplets from single molecules up to working devices, and uses that understanding to build better energy and thermal systems.</p>
-<a class="more" href="publications.html">Read the publications →</a></article>
-<ul class="side"><li><a href="research.html#solar"><span class="pic solar"><img src="themes-solar.webp" width="376" height="325" alt="" loading="lazy"></span><h3>Passive Cooling, Solar PV and Buildings</h3></a></li><li><a href="research.html#nano"><span class="pic nano"><img src="themes-nano.webp" width="570" height="344" alt="" loading="lazy"></span><h3>Nanoconfined Fluids and Interfaces</h3></a></li><li><a href="research.html#ek"><span class="pic ek"><img src="themes-ek.webp" width="827" height="752" alt="" loading="lazy"></span><h3>Electrokinetics and Nanofluidic Energy Harvesting</h3></a></li><li><a href="research.html#droplets"><span class="pic droplets"><img src="themes-droplets.webp" width="646" height="220" alt="" loading="lazy"></span><h3>Droplets, Wetting and Smart Surfaces</h3></a></li><li><a href="research.html#thermal"><span class="pic thermal"><img src="themes-thermal.webp" width="468" height="412" alt="" loading="lazy"></span><h3>Heat Transfer and Thermal Management</h3></a></li></ul></div></div></section>
-
-<section class="band" id="about"><div class="in"><div class="bar"><h2>About</h2><a class="more" href="talks.html">Talks and service →</a></div><div class="about">
-<img src="photos-lecture.jpg" width="457" height="609" alt="Chirodeep Bakli giving a lecture" loading="lazy">
-<div><p>I am an Associate Professor and Chairperson of the School of Energy Science and Engineering at IIT Kharagpur. My research combines molecular dynamics simulations, continuum modelling, physics-informed machine learning and experiments to connect what happens at an interface with how a whole device performs.</p>
-<p>Applications range from nanofluidic energy conversion and desalination membranes to solar panel cooling and energy-efficient buildings. I am also Associate National Coordinator of SPARC, the Ministry of Education's Scheme for Promotion of Academic and Research Collaboration.</p></div>
-<dl><div><dt>IIT Kharagpur</dt><dd>Chairperson, 2026 to present<br>Associate Professor, 2024 to present<br>Assistant Professor, 2018 to 2024</dd></div>
-<div><dt>IIT Ropar</dt><dd>Assistant Professor, 2016 to 2018</dd></div>
-<div><dt>Education</dt><dd>PhD, Mechanical Engineering, IIT Kharagpur, 2016<br>B.Tech. (Hons.), Energy Engineering, IIT Kharagpur, 2010</dd></div></dl></div></div></section>
-
-<section class="band"><div class="in"><div class="bar" style="margin-bottom:0"><h2>Latest</h2><a class="more" href="news.html">See all news →</a></div><div class="posts">
-<article class="post"><p class="cat">November 2026</p><div><p class="cat">News / Award</p><h3><a href="news.html">Kalpit Solanki wins the INAE Innovative Student Projects Award 2026</a></h3><p>For M.Tech. research on anisotropic hydrogels for passive cooling, mentored by Dr. Vinay Arya.</p></div><figure><img src="highlights-slide07.webp" width="800" height="450" alt="" loading="lazy"></figure></article>
-<article class="post"><p class="cat">July 2026</p><div><p class="cat">News / Visit</p><h3><a href="news.html#photos">Visitors from Harare Institute of Technology</a></h3><p>A delegation from Zimbabwe toured our renewable energy laboratory at IIT Kharagpur.</p></div><figure><img src="photos-harare-group.jpg" width="1400" height="932" alt="Visitors from Harare Institute of Technology with members of the group" loading="lazy"></figure></article>
-<article class="post"><p class="cat">2026</p><div><p class="cat">Publication / Journal cover</p><h3><a href="https://doi.org/10.1002/adsu.202501720">Cooling electronics with wind and hydrogels</a></h3><p>Cover artwork for our wind-enhanced hydrogel and thermoelectric cooling work in Advanced Sustainable Systems.</p></div><figure><img src="photos-cover-hydrogel.jpg" width="595" height="842" alt="Cover artwork: a clear hydrogel block cooling electronic chips" loading="lazy"></figure></article>
-<article class="post"><p class="cat">2026</p><div><p class="cat">Publication / Featured cover</p><h3><a href="https://doi.org/10.1002/solr.202500913">Hydrogels that keep solar panels cool</a></h3><p>Our dual-function hydrogel for passive photovoltaic cooling was a featured cover of Solar RRL.</p></div><figure><img src="highlights-slide20.webp" width="800" height="450" alt="" loading="lazy"></figure></article>
-<article class="post"><p class="cat">2026</p><div><p class="cat">News / People</p><h3><a href="people.html#alumni">Three PhD theses completed</a></h3><p>Congratulations to Kunderu Pallavi, Vinay Arya and Shashi Rastogi.</p></div><figure class=faces><img src="people-kunderu-pallavi.webp" width="320" height="320" alt="Kunderu Pallavi" loading="lazy"><img src="people-vinay-arya.webp" width="320" height="320" alt="Vinay Arya" loading="lazy"><img src="people-shashi-rastogi.webp" width="320" height="320" alt="Shashi Rastogi" loading="lazy"></figure></article>
-<article class="post"><p class="cat">2024</p><div><p class="cat">Publication / Artwork</p><h3><a href="https://doi.org/10.1063/5.0195088">How a plant's daily clock drives electrokinetics</a></h3><p>Artwork for our Physics of Fluids paper on ion transport in living plants.</p></div><figure><img src="photos-art-plant.jpg" width="900" height="867" alt="Artwork of a tree whose roots carry charged fluid, half in moonlight and half in sunlight" loading="lazy"></figure></article>
-</div></div></section>
-
-<section class="band"><div class="in"><div class="bar"><h2>Photos</h2><a class="more" href="news.html#photos">See all photos →</a></div>
-<ul class="gallery photos"><li><a href="photos-symposium-audience.jpg" data-zoom><img src="photos-symposium-audience.jpg" width="750" height="500" alt="" loading="lazy"><h3>Audience at the Indo-UK Capacity Building Symposium</h3></a><p>July 2024</p></li>
-<li><a href="photos-harare-lab.jpg" data-zoom><img src="photos-harare-lab.jpg" width="1400" height="932" alt="" loading="lazy"><h3>Showing the laboratory to visitors from Harare</h3></a><p>July 2026</p></li>
-<li><a href="photos-symposium-group.jpg" data-zoom><img src="photos-symposium-group.jpg" width="749" height="500" alt="" loading="lazy"><h3>Participants of the Indo-UK Capacity Building Symposium</h3></a><p>July 2024</p></li>
-<li><a href="photos-symposium-keynote.jpg" data-zoom><img src="photos-symposium-keynote.jpg" width="650" height="433" alt="" loading="lazy"><h3>With Prof. Suman Chakraborty after a keynote lecture</h3></a><p>July 2024</p></li>
-<li><a href="photos-symposium-lab.jpg" data-zoom><img src="photos-symposium-lab.jpg" width="742" height="494" alt="" loading="lazy"><h3>Laboratory visit during the symposium</h3></a><p>July 2024</p></li>
-<li><a href="photos-workshop-2025.jpg" data-zoom><img src="photos-workshop-2025.jpg" width="1200" height="799" alt="" loading="lazy"><h3>3rd Indo-UK Workshop, School of Energy Science and Engineering</h3></a><p>August 2025</p></li>
-</ul></div></section>
-
-<section class="band"><div class="in"><div class="banner"><img class="back" src="lab-rooftop-pv.webp" width="1000" height="750" alt="Solar panels on the laboratory roof" loading="lazy"><div><div><span class="tag">Research group</span><h2>The TeNSorE Lab</h2>
-<p>The Thermofluidics and Nanotechnology for Sustainable Energy Systems Laboratory works from interfacial physics to validated energy technologies.</p>
-<a href="people.html">Meet the group</a> or <a href="join.html">join us</a></div><img src="tensore-logo.webp" width="256" height="256" alt="TeNSorE Lab logo" loading="lazy"></div></div></div></section>
-
-<section class="band"><div class="in"><div class="bar"><h2>Selected publications</h2><a class="more" href="publications.html">See all publications →</a></div>
-<ul class="nums"><li><b>82</b> journal papers</li><li><b>1,384</b> citations</li><li><b>22</b> h-index</li></ul>
-<p class="mute">Citation figures from Google Scholar, December 2026.</p>
-<ul class="pubs"><li data-t="ek"><a href="https://doi.org/10.1002/smll.73324">Field‐Unmasked Surface Charge Enables Programmable Nanofluidics</a>
-<p>Debmalya Roy, Aniruddha Guha, James Yates, Abhirup Chaudhuri, <strong>Chirodeep Bakli</strong>, Suman Chakraborty</p>
-<p><em>Small</em> 22, e73324 (2026)</p></li><li data-t="ek"><a href="https://doi.org/10.1063/5.0241150">Electrokinetic energy harvesting over nanometer and sub-nanometer scales</a>
-<p>Suman Chakraborty, <strong>Chirodeep Bakli</strong>, Debmalya Roy, Abhirup Chaudhuri, Aniruddha Guha, Aditya Patwari</p>
-<p><em>Applied Physics Reviews</em> 12, 011305 (2025)</p></li><li data-t="nano"><a href="https://doi.org/10.1039/d4nr01235f">Passive fractionating mechanism for oil spill using shear-wettability modulation</a><span class="tag">Front cover</span>
-<p>Vinay Arya, Abhirup Chaudhuri, <strong>Chirodeep Bakli</strong></p>
-<p><em>Nanoscale</em> 16, 13885–13894 (2024)</p></li><li data-t="nano"><a href="https://doi.org/10.1002/adma.202108940">Molecular Self‐Assembly Enables Tuning of Nanopores in Atomically Thin Graphene Membranes for Highly Selective Transport</a>
-<p>Doojoon Jang, <strong>Chirodeep Bakli</strong>, Suman Chakraborty, Rohit Karnik</p>
-<p><em>Advanced Materials</em> 34, 2108940 (2022)</p></li><li data-t="nano"><a href="https://doi.org/10.1021/acs.nanolett.5b03082">Slippery to sticky transition of hydrophobic nanochannels</a>
-<p><strong>Chirodeep Bakli</strong>, Suman Chakraborty</p>
-<p><em>Nano Letters</em> 15, 7497–7502 (2015)</p></li><li data-t="ek"><a href="https://doi.org/10.1103/physrevlett.110.184503">Nonlinear amplification in electrokinetic pumping in nanochannels in the presence of hydrophobic interactions</a>
-<p>Suman Chakraborty, Dipankar Chatterjee, <strong>Chirodeep Bakli</strong></p>
-<p><em>Physical Review Letters</em> 110, 184503 (2013)</p></li></ul></div></section>
-
-<section class="band"><div class="in two">
-<div><h2>Awards and recognition</h2><ul class="plain"><li>INSA Young Associate, Indian National Science Academy, 2025</li>
-<li>Faculty Excellence Award, IIT Kharagpur, 2023 and 2026</li>
-<li>Associate, West Bengal Academy of Science and Technology</li>
-<li>Springer Nature Editor of Distinction Awards 2026: Editorial Contribution Award, for <em>Scientific Reports</em> and <em>Discover Nano</em>, and Author Service Award, for <em>Discover Nano</em></li>
-<li>Journal covers: <em>Nanoscale</em>, 2024; <em>Solar RRL</em> and <em>Advanced Sustainable Systems</em>, 2026</li>
-<li>Oil-spill clean-up research featured on the front page of <em>The Times of India</em></li>
-<li>ASME Outstanding Reviewer Award, 2023</li>
-<li>Institute Silver Medal, IIT Kharagpur, 2010</li>
-<li>J. C. Ghosh Memorial Scholarship, IIT Kharagpur, 2009</li>
-<li>Senior Member, IEEE</li>
-</ul></div>
-<div><h2>Patents and technology</h2><ul class="plain"><li><b>Portable Solar Power Generator for Mobile Defence Applications.</b> Developed and transferred to the Indian Air Force for field evaluation</li>
-<li><b>Storage Based Solar Cooker with Sensor-Less Dual-Axis Tracking.</b> Indian Patent 522050, granted 2024, and registered design 319066-001. With V. Arya, J. Agarwal and K. Khaddeo</li>
-<li><b>Viscoelastic Fluid-Mediated Nanopore-Based Memristive Device.</b> Application 202431035682</li>
-<li><b>Device for Establishing and Stabilizing Core Annular Flow.</b> Application 202431012824. With G. Das, S. Ray and E. Tayal</li>
-<li><b>Nanofluid-Induced Continuous Production of Monodispersed Elongated Droplets.</b> Application 202431027144. With K. Pallavi, S. Ray and G. Das</li>
-<li><b>Nanopore-Based Fluidic Memristor.</b> Application 202331081404. With S. Chakraborty, A. Guha and D. Roy</li>
-</ul><h2 class="gap">Teaching</h2><ul class="plain"><li>Renewable Energy Sources</li>
-<li>Energy Systems Modelling</li>
-<li>Wind and Small Hydro Technology</li>
-<li>Solar Thermal Energy Engineering</li>
-<li>Solar Energy Engineering</li>
-<li>Solar Photovoltaic Technologies and Systems</li>
-<li>Thermal Engineering for Energy Transition</li>
-<li>Energy Conversion Processes</li>
-<li>Environmental Science</li>
-<li>Renewable Energy Systems Laboratory</li>
-<li>Energy Systems Design Laboratory</li>
-<li>Do It Yourself (DIY) Project</li>
+<p class="cat"><b>By Chirodeep Bakli</b> / December 2026</p></article>
+<ul class="side">
+<li><a href="https://doi.org/10.1002/adsu.202501720"><span class="shot"><img src="photos-cover-hydrogel.jpg" width="595" height="842" alt="" loading="lazy"></span><span class="cat">Journal cover</span><h3>Cooling Electronics with Wind and Hydrogels</h3></a></li>
+<li><a href="news.html"><span class="shot"><img src="photos-hydrogel-sheets.jpg" width="850" height="285" alt="" loading="lazy"></span><span class="cat">Award</span><h3>INAE Student Project Award for Kalpit Solanki</h3></a></li>
+<li><a href="harare-visit.html"><span class="shot"><img src="photos-harare-lab.jpg" width="1400" height="932" alt="" loading="lazy"></span><span class="cat">News</span><h3>Visitors from Harare Institute of Technology</h3></a></li>
+<li><a href="people.html#alumni"><span class="shot"><img src="photos-phd-2026.jpg" width="513" height="320" alt="" loading="lazy"></span><span class="cat">People</span><h3>Three PhD Theses Completed in 2026</h3></a></li>
+<li><a href="https://doi.org/10.1002/solr.202500913"><span class="shot"><img src="themes-solar.webp" width="376" height="325" alt="" loading="lazy"></span><span class="cat">Featured cover</span><h3>Hydrogels That Keep Solar Panels Cool</h3></a></li>
 </ul></div></div></section>
+
+<section class="band"><div class="in"><h2 style="margin-bottom:0">Latest Posts</h2>
+<article class="post"><p class="cat">August 2025</p><div><p class="cat">Workshop / News</p><h3><a href="talks.html#events">3rd Indo-UK Workshop on Sustainable Energy Transition</a></h3><p>A SPARC workshop on engineering, entrepreneurship and wellbeing, held at the School of Energy Science and Engineering. <a class="go" href="talks.html#events">Continue reading</a></p></div><a class="shot" href="talks.html#events" tabindex="-1" aria-hidden="true"><img src="photos-workshop-2025.jpg" width="1200" height="799" alt="" loading="lazy"></a></article>
+<article class="post"><p class="cat">2025</p><div><p class="cat">Article / Review</p><h3><a href="https://doi.org/10.1063/5.0241150">Harvesting Energy from Flow at the Nanoscale</a></h3><p>Our review in Applied Physics Reviews covers electrokinetic energy harvesting over nanometre and sub-nanometre scales. <a class="go" href="https://doi.org/10.1063/5.0241150">Read the article</a></p></div><a class="shot" href="https://doi.org/10.1063/5.0241150" tabindex="-1" aria-hidden="true"><img src="themes-ek.webp" width="827" height="752" alt="" loading="lazy"></a></article>
+<article class="post"><p class="cat">July 2024</p><div><p class="cat">Symposium / News</p><h3><a href="symposium-2024.html">Indo-UK Capacity Building Symposium</a></h3><p>Five days of lectures, a quiz, a design competition and laboratory visits, with more than 80 participants from 14 institutes. <a class="go" href="symposium-2024.html">Continue reading</a></p></div><a class="shot" href="symposium-2024.html" tabindex="-1" aria-hidden="true"><img src="photos-symposium-audience.jpg" width="750" height="500" alt="" loading="lazy"></a></article>
+<div class="banner"><img class="back" src="lab-rooftop-pv.webp" width="1000" height="750" alt="" loading="lazy"><div><div><span class="tag">Opportunities</span><h2><a href="join.html">PhD, Project and Internship Openings in the TeNSorE Lab</a></h2><p class="cat"><b>TeNSorE Lab</b> / IIT Kharagpur</p></div></div></div>
+<article class="post"><p class="cat">2024</p><div><p class="cat">Article</p><h3><a href="https://doi.org/10.1063/5.0195088">How a Plant's Daily Clock Influences Electrokinetics</a></h3><p>Published in Physics of Fluids: what day and night do to the movement of charged fluid in a living plant. <a class="go" href="https://doi.org/10.1063/5.0195088">Read the article</a></p></div><a class="shot" href="https://doi.org/10.1063/5.0195088" tabindex="-1" aria-hidden="true"><img src="photos-art-plant.jpg" width="900" height="867" alt="" loading="lazy"></a></article>
+<article class="post"><p class="cat">2015</p><div><p class="cat">Article</p><h3><a href="https://doi.org/10.1021/acs.nanolett.5b03082">From Slippery to Sticky: Water in Hydrophobic Nanochannels</a></h3><p>Our Nano Letters paper on the transition from slip to stick in channels a few nanometres wide. <a class="go" href="https://doi.org/10.1021/acs.nanolett.5b03082">Read the article</a></p></div><a class="shot" href="https://doi.org/10.1021/acs.nanolett.5b03082" tabindex="-1" aria-hidden="true"><img src="photos-water-channel.jpg" width="1400" height="853" alt="" loading="lazy"></a></article>
+<a class="older" href="news.html">Older posts</a></div></section>
+
+<section class="band" id="about"><div class="in aboutrow"><div><h2>About</h2><div class="me"><img src="photos-lecture.jpg" width="457" height="609" alt="Chirodeep Bakli giving a lecture">
+<p>I am an Associate Professor and Chairperson of the School of Energy Science and Engineering at IIT Kharagpur, interested in how fluids behave at surfaces and in very small spaces. <a href="cv.html">Short CV</a></p></div></div>
+<div><h2>Links</h2><div class="links list"><a href="https://scholar.google.com/citations?user=cBwTBoQAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9.500l11 6.500 9-5.300V17h2V9.500zM5 14.200V18c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.800l-7 4.100z"/></svg>Google Scholar</a><a href="https://orcid.org/0000-0002-5882-143X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM7 9h1.700v8H7zm.85-3.200a1.050 1.050 0 1 1 0 2.100 1.050 1.050 0 0 1 0-2.100zM10.600 9h3.200c2.700 0 4.200 1.800 4.200 4s-1.600 4-4.200 4h-3.200zm1.700 1.500v5h1.400c1.700 0 2.600-1 2.600-2.500s-.9-2.500-2.600-2.500z"/></svg>ORCID</a><a href="https://www.linkedin.com/company/tensore-lab-iit-kgp/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.500 7.500V19h3V9.500zM7 5a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 7 5zm3.500 4.500V19h3v-5c0-1.400.6-2.200 1.700-2.200s1.500.8 1.500 2.200v5h3v-5.600c0-2.700-1.400-4.100-3.500-4.100-1.300 0-2.200.6-2.700 1.500V9.500z"/></svg>LinkedIn</a><a href="mailto:chirodeep@iitkgp.ac.in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h20v1.600l-10 6.200L2 6.600zm0 4 10 6.200L22 9v10H2z"/></svg>Email</a></div></div></div></section>
+
+<section class="band"><div class="in"><ul class="cards"><li><a href="research.html#nano"><span class="shot"><img src="themes-nano.webp" width="570" height="344" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Nanoconfined Fluids and Interfaces</h3></a><p>Water, ions, polymers and gases in nanochannels, carbon nanotubes and 2D membranes.</p></li><li><a href="research.html#ek"><span class="shot"><img src="themes-ek.webp" width="827" height="752" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Electrokinetics and Nanofluidic Energy Harvesting</h3></a><p>Streaming potential, ion rectification and electroosmosis, and turning flow into electricity.</p></li><li><a href="research.html#droplets"><span class="shot"><img src="themes-droplets.webp" width="646" height="220" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Droplets, Wetting and Smart Surfaces</h3></a><p>Drop impact, self-propulsion and water removal on textured and slippery surfaces.</p></li><li><a href="research.html#thermal"><span class="shot"><img src="themes-thermal.webp" width="468" height="412" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Heat Transfer and Thermal Management</h3></a><p>Microchannel heat sinks, nanofluids, boiling, and cooling for electronics and batteries.</p></li><li><a href="research.html#solar"><span class="shot"><img src="themes-solar.webp" width="376" height="325" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Passive Cooling, Solar PV and Buildings</h3></a><p>Hydrogel cooling of photovoltaics, phase-change materials, façades and net-zero buildings.</p></li><li><a href="research.html#multiphase"><span class="shot"><img src="themes-multiphase.webp" width="840" height="285" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Multiphase and Non-Newtonian Flows</h3></a><p>Core–annular flow, jets, plugs, mixing and rheology from microchannels to pipes.</p></li><li><a href="research.html#materials"><span class="shot"><img src="themes-materials.webp" width="611" height="460" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Energy Storage and Functional Materials</h3></a><p>Pseudocapacitors, Li–S batteries, electrocatalysts and engineered composites.</p></li><li><a href="research.html#ml"><span class="shot"><img src="themes-ml.webp" width="840" height="571" alt="" loading="lazy"></span><span class="cat">Research themes</span><h3>Machine Learning for Transport</h3></a><p>Physics-informed and data-driven models that speed up multiscale simulations.</p></li></ul></div></section>
 </main>
-<footer id="contact"><div class="in">
+<footer><div class="in">
 <div class="logos"><img src="iitkgp-logo.png" width="259" height="281" alt="IIT Kharagpur"><img src="tensore-logo.webp" width="256" height="256" alt="TeNSorE Lab"></div>
-<p><b>Chirodeep Bakli</b><br>School of Energy Science and Engineering<br>Indian Institute of Technology Kharagpur<br>Kharagpur 721302, West Bengal, India</p>
-<p><a href="mailto:chirodeep@iitkgp.ac.in">chirodeep@iitkgp.ac.in</a><br><a href="https://orcid.org/0000-0002-5882-143X">ORCID</a><br><a href="https://scholar.google.com/citations?user=cBwTBoQAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://www.linkedin.com/company/tensore-lab-iit-kgp/">TeNSorE Lab on LinkedIn</a></p>
-<p><a href="https://www.iitkgp.ac.in/department/ES">School of Energy Science and Engineering</a><br><a href="https://www.iitkgp.ac.in/department/ES/faculty/es-chirodeep">IIT Kharagpur faculty page</a><br><a href="https://www.iitkgp.ac.in/assets/bio_sketch/MTkwMDg=.pdf">Bio sketch (PDF)</a><br>Last updated December 2026</p>
-</div></footer>
+<p>Chirodeep Bakli, School of Energy Science and Engineering, IIT Kharagpur<br>Last updated December 2026</p>
+<div class="links"><a href="https://scholar.google.com/citations?user=cBwTBoQAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1 9.500l11 6.500 9-5.300V17h2V9.500zM5 14.200V18c0 1.700 3.100 3.500 7 3.500s7-1.800 7-3.500v-3.800l-7 4.100z"/></svg></a><a href="https://orcid.org/0000-0002-5882-143X" aria-label="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 0 0 21 10.500 10.500 0 0 0 0-21zM7 9h1.700v8H7zm.85-3.200a1.050 1.050 0 1 1 0 2.100 1.050 1.050 0 0 1 0-2.100zM10.600 9h3.200c2.700 0 4.200 1.800 4.200 4s-1.600 4-4.200 4h-3.200zm1.700 1.500v5h1.400c1.700 0 2.600-1 2.600-2.500s-.9-2.500-2.600-2.500z"/></svg></a><a href="https://www.linkedin.com/company/tensore-lab-iit-kgp/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1.500 7.500V19h3V9.500zM7 5a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 7 5zm3.500 4.500V19h3v-5c0-1.400.6-2.200 1.700-2.200s1.500.8 1.500 2.200v5h3v-5.600c0-2.700-1.400-4.100-3.500-4.100-1.300 0-2.200.6-2.700 1.500V9.500z"/></svg></a><a href="mailto:chirodeep@iitkgp.ac.in" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h20v1.600l-10 6.200L2 6.600zm0 4 10 6.200L22 9v10H2z"/></svg></a></div></div></footer>
 <script>
 // Droplet on the home page: constant volume (per unit width), changing contact angle.
 {
