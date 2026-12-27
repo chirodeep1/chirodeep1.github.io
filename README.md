@@ -1,9 +1,8 @@
 # Academic website of Chirodeep Bakli
 
-Plain HTML, served by GitHub Pages. No build step.
+Plain HTML, served by GitHub Pages. No build step, no subfolders: keep every file side by side.
 
 - `index.html`: home page
-- `publications.html`: to add a paper, copy an existing `<li>...</li>` block under its year and edit it
+- `publications.html`, `talks.html`: to add an entry, copy an existing `<li>...</li>` block and edit it
 - `research.html`, `people.html`, `news.html`, `join.html`: lab content
-- `talks.html`: to add a talk, copy an existing `<li>...</li>` block and edit it
-- `images/photo.jpg`: replace with a photo of the same name (3:4 portrait)
+- `photos-lecture.jpg`: your photo on the home page; replace it with a 3:4 portrait of the same name
