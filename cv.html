@@ -212,6 +212,30 @@ footer{margin:40px 0 0;padding:44px max(5vw,20px);background:#1a1a1a;border:0;co
 .post{padding-bottom:26px}.banner{min-height:340px}.banner .back{order:0}.cv td:first-child{width:auto}.cv td{padding:9px 10px;vertical-align:top}.hero{min-height:380px}}
 @media(max-width:420px){.cards{gap:26px 16px}.cards h3{font-size:16.5px}}
 @media(max-width:700px){footer .links{width:auto;order:0}}
+
+/* people cards: photo and name, the rest opens on select */
+.jump{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px;font:500 16px var(--head)}.jump a{display:inline-flex;align-items:center;min-height:44px}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:dense;gap:30px 22px;align-items:start}
+.crew summary{list-style:none;cursor:pointer;display:block}.crew summary::-webkit-details-marker{display:none}
+.crew summary img,.noface{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#e3eff8;color:#134f7d;font:500 44px var(--head)}.noface svg{width:70%;align-self:end;opacity:.4}
+.crew h3{font-size:18px;margin-top:10px;padding-right:26px;position:relative}.crew h3::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.crew summary:hover h3{color:var(--blue)}.crew details[open] h3::after{top:9px;transform:rotate(225deg)}
+.crew li:has([open]){grid-column:1/-1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.bio h4{font:600 15px var(--head);margin:18px 0 4px}.bio p{margin:0}.bio .pos{font:500 18px/1.4 var(--head)}.bio .pos+h4{margin-top:14px}
+.tba{color:var(--mute);font-style:italic}.bio img{display:block;width:auto;height:auto;max-width:100%;max-height:460px;margin:6px 0 12px;border:1px solid var(--hair)}
+.noga{display:grid;place-items:center;max-width:560px;aspect-ratio:16/9;margin-top:6px;border:2px dashed #aebbc6;color:var(--mute);font:400 16px var(--head)}
+@media(min-width:701px){.crew details[open]{position:relative;min-height:270px;padding-left:236px}.crew details[open] summary{position:absolute;left:0;top:0;width:200px}}
+@media(max-width:960px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.crew details[open] summary{max-width:200px}.bio{margin-top:14px}}
+@media(min-width:701px) and (max-width:960px){.mast nav{gap:0 22px}}
+@media(min-width:701px){.mi:nth-last-child(-n+3) .sub{left:auto;right:-18px}}
+
+/* picture space beside each talk */
+.talks>li{grid-template-columns:110px minmax(0,1fr) 210px}.tpic img,.slot{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
+.slot{display:grid;place-content:center;justify-items:center;gap:6px;background:#f1f6fa;border:1px dashed #aebbc6;color:var(--mute);font:400 14px var(--head)}.slot svg{width:30px;opacity:.55}
+@media(min-width:701px) and (max-width:1100px){.mast nav{gap:0 22px}}
+@media(max-width:960px){.talks>li{grid-template-columns:90px minmax(0,1fr) 150px;gap:4px 18px}}
+@media(max-width:700px){.talks>li{grid-template-columns:minmax(0,1fr)}.tpic{max-width:210px;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -222,7 +246,7 @@ footer{margin:40px 0 0;padding:44px max(5vw,20px);background:#1a1a1a;border:0;co
 <div class="name"><a href="index.html">Chirodeep Bakli</a></div>
 <button class="burger" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6H26M2 14H26M2 22H26" stroke="currentColor" stroke-width="3.5"/></svg></button>
 <small>Associate Professor in Energy Science and Engineering, IIT Kharagpur</small>
-<nav aria-label="Main"><div class="mi"><a href="index.html">Home</a></div><div class="mi"><a href="research.html">Research<i></i></a><div class="sub"><a href="research.html#themes">Research themes</a><a href="people.html">People</a><a href="talks.html">Presentations</a><a href="publications.html">Publications</a><a href="research.html#highlights">Research highlights</a></div></div><div class="mi"><a href="join.html">Opportunities<i></i></a><div class="sub"><a href="join.html#phd">PhD</a><a href="join.html#positions">Project positions</a><a href="join.html#internships">Internships</a><a href="join.html#collaborations">Collaborations</a></div></div><div class="mi"><a href="cv.html" class=on aria-current=page>Info<i></i></a><div class="sub"><a href="cv.html">Short CV</a><a href="research.html#projects">Funded projects</a><a href="talks.html#service">Professional service</a><a href="research.html#facilities">Facilities</a><a href="news.html">News</a><a href="news.html#photos">Photos</a></div></div><div class="mi"><a href="contact.html">Contact</a></div></nav></div></header>
+<nav aria-label="Main"><div class="mi"><a href="index.html">Home</a></div><div class="mi"><a href="research.html">Research<i></i></a><div class="sub"><a href="research.html#themes">Research themes</a><a href="publications.html">Publications</a><a href="research.html#highlights">Research highlights</a></div></div><div class="mi"><a href="talks.html">Talks &amp; Presentations<i></i></a><div class="sub"><a href="talks.html#lectures">Invited lectures</a><a href="talks.html#conferences">Conference presentations</a><a href="talks.html#events">Workshops organised</a><a href="talks.html#panels">Panels and session chairs</a></div></div><div class="mi"><a href="people.html">People</a></div><div class="mi"><a href="alumni.html">Alumni</a></div><div class="mi"><a href="join.html">Opportunities<i></i></a><div class="sub"><a href="join.html#phd">PhD</a><a href="join.html#positions">Project positions</a><a href="join.html#internships">Internships</a><a href="join.html#collaborations">Collaborations</a></div></div><div class="mi"><a href="cv.html" class=on aria-current=page>Info<i></i></a><div class="sub"><a href="cv.html">Short CV</a><a href="research.html#projects">Funded projects</a><a href="service.html">Professional service</a><a href="research.html#facilities">Facilities</a><a href="news.html">News</a><a href="news.html#photos">Photos</a></div></div><div class="mi"><a href="contact.html">Contact</a></div></nav></div></header>
 <main id="main">
 <section class="top"><div class="in"><h1>Short CV</h1></div></section><section class="band"><div class="in"><table class="cv"><tr><td>2026 –</td><td><b>Chairperson</b>, School of Energy Science and Engineering, IIT Kharagpur</td></tr><tr><td>2024 –</td><td><b>Associate Professor</b>, IIT Kharagpur</td></tr><tr><td>2018 – 2024</td><td><b>Assistant Professor</b>, IIT Kharagpur</td></tr><tr><td>2016 – 2018</td><td><b>Assistant Professor</b>, IIT Ropar</td></tr><tr><td>2016</td><td><b>PhD, Mechanical Engineering</b>, IIT Kharagpur</td></tr><tr><td>2010</td><td><b>B.Tech. (Hons.), Energy Engineering</b>, IIT Kharagpur</td></tr></table>
 <p style="margin-top:22px">I am also Associate National Coordinator of SPARC, the Ministry of Education's Scheme for Promotion of Academic and Research Collaboration. <a href="https://www.iitkgp.ac.in/assets/bio_sketch/MTkwMDg=.pdf">Bio sketch (PDF)</a> and <a href="https://www.iitkgp.ac.in/department/ES/faculty/es-chirodeep">IIT Kharagpur faculty page</a>.</p></div></section>
@@ -325,7 +349,7 @@ footer{margin:40px 0 0;padding:44px max(5vw,20px);background:#1a1a1a;border:0;co
       const text = h ? h.textContent : thumb.alt;
       box.querySelector('img').src = zooms[at].href;
       box.querySelector('img').alt = text;
-      box.querySelector('p').textContent = h ? text : 'Research platform';
+      box.querySelector('p').textContent = zooms[at].href.includes('research-platform') ? 'Research platform' : text;
     };
     if (zooms.length < 2) box.querySelectorAll('[data-step="1"],[data-step="-1"]').forEach(b => b.hidden = true);
     zooms.forEach((a, n) => a.addEventListener('click', e => {
@@ -340,6 +364,24 @@ footer{margin:40px 0 0;padding:44px max(5vw,20px);background:#1a1a1a;border:0;co
       if (zooms.length > 1 && e.key === 'ArrowRight') show(at + 1);
       if (zooms.length > 1 && e.key === 'ArrowLeft') show(at - 1);
     });
+  }
+
+  // Talk photos: a space fills itself when a picture with its name has been uploaded.
+  const spaces = document.querySelectorAll('[data-photo]');
+  if (spaces.length && window.IntersectionObserver) {
+    const watch = new IntersectionObserver(seen => {
+      for (const s of seen) if (s.isIntersecting) {
+        watch.unobserve(s.target);
+        const pic = new Image();
+        pic.alt = 'Photograph from this talk';
+        pic.onload = () => {
+          const link = document.createElement('a');
+          link.href = pic.src; link.append(pic); s.target.replaceWith(link);
+        };
+        pic.src = s.target.dataset.photo + '.jpg';
+      }
+    }, { rootMargin: '400px' });
+    spaces.forEach(s => watch.observe(s));
   }
 
   // Phone menu.
